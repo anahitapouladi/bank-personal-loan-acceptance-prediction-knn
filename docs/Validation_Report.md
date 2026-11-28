@@ -2,21 +2,33 @@
 
 ## Current notebook and dataset (November 2026)
 
-The current notebook has **61 cells (25 code and 36 Markdown)**. Its source file is `notebooks/Bank_Personal_Loan_Acceptance_Prediction_KNN.ipynb`.
+The published notebook, `notebooks/Bank_Personal_Loan_Acceptance_Prediction_KNN.ipynb`, contains **65 cells: 25 code and 40 Markdown**. The earlier audited notebook had 60 cells. The current version adds four teaching cells on KNN intuition and mathematics and a project-links cell, alongside revisions to the dataset explanation, notebook title, links, and other prose. The teaching interlude does not change the modeling code.
 
-The previous independent sequential execution described later in this report used a CSV with **5,001 parsed rows**, including one completely blank row. That is historical audit evidence, not the state of the replacement CSV.
+### Data and saved execution results
 
-The updated `Bank_Personal_Loan_Acceptance_Prediction_KNN.ipynb` supplied after the Kaggle dataset replacement contains saved outputs for all **25 code cells**, with **no recorded error outputs**. Its outputs report **5,000 CSV rows, zero blank rows, 480 positives, 4,000 training and 1,000 test records**. The selected KNN and test metrics remain unchanged: **k=51**, Manhattan distance, distance weighting; selected threshold **0.15**; **TP=85, FN=11, FP=12, TN=892**, AP approximately **0.9570** and ROC-AUC approximately **0.9908**.
+The current notebook uses the **5,000-row CSV without an empty trailing row**. The earlier file contained the same 5,000 customer records plus one completely blank row. Removing that row does not alter the usable observations. The current notebook has saved outputs for **all 25 code cells** and no saved error outputs. These outputs report **480 acceptances**, **4,000 training** customers and **1,000 held-out test** customers.
 
-A few secondary training metrics differ in this run: tuned Logistic Regression selects **C=1000**, with training CV AP approximately **0.8414** (previously C=100 and AP 0.8417); removing Income gives an AP drop of approximately **0.2234** (previously 0.2233). These are small run-specific differences.
+The selected KNN uses **51 neighbors**, Manhattan distance and distance weighting. The threshold selected from training out-of-fold predictions is **0.15**. On the held-out test set, the saved results report **TN=892, FP=12, FN=11, TP=85**, **average precision approximately 0.9570**, and **ROC-AUC approximately 0.9908**. The main KNN results are consistent with the earlier audit.
 
-**Verification scope:** This update checks the supplied notebook's saved execution outputs. It does **not** claim a new independent full-kernel or sequential execution of the replacement dataset, and does not supersede the method or outcome of the earlier audit below.
+The figures accompanying this notebook reflect its saved plotted outputs. They should not be described as a new independent modeling run merely because PNG files were exported for the repository.
+
+### Small differences between recorded environments
+
+| Training-only diagnostic | Earlier audited run | Current saved run |
+|---|---:|---:|
+| Logistic Regression: selected `C` | 100 | 1000 |
+| Logistic Regression: mean CV AP | 0.8417 | 0.8414 |
+| Drop-column diagnostic: AP decrease without `Income` | 0.2233 | 0.2234 |
+
+These small differences **are not caused by removing the blank CSV row**: the usable records are identical. Differences in library versions or the execution environment are a plausible explanation, but they have **not been isolated and verified** by a controlled environment comparison. They do not change the selected KNN or the main test findings.
+
+**Verification scope:** This section describes the saved outputs and inspected structure of the current notebook. It is **not** a claim that a fresh independent end-to-end execution was performed for this report. The earlier independent sequential execution remains documented in the historical audit below.
 
 ---
 
 ## Previous Execution Audit (Historical Reference)
 
-The following checks describe an **earlier 60-cell notebook run with the older CSV**. They are retained for traceability and should not be read as independent execution evidence for the current 61-cell notebook.
+The following checks describe an **earlier 60-cell notebook run with the older CSV**. They are retained for traceability and should not be read as independent execution evidence for the current 65-cell notebook.
 
 ### 1. Scope and verification method
 

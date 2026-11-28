@@ -6,9 +6,9 @@ In this educational portfolio project, I model **acceptance of a personal-loan m
 
 ## Results at a glance
 
-| Item | Recorded result |
+| Item | Result |
 |---|---|
-| Usable data | 5,000 customers; no completely blank rows in the replacement CSV; 480 acceptances (9.6%) |
+| Usable data | 5,000 customers; 480 acceptances (9.6%) |
 | Split | 4,000 training / 1,000 held-out test, stratified (seed 42) |
 | Features | 11 predictors after excluding `ID` and `ZIP Code` |
 | Tuned KNN | k = 51; Manhattan distance; distance weights |
@@ -30,9 +30,11 @@ The held-out test set contains 96 offer acceptances. The same fitted KNN model g
 
 **Interpretation:** Lowering the threshold identified 54 more accepting customers on this test split and flagged 12 additional non-accepting customers. The threshold was selected *without looking at test labels*; it optimizes a statistical F1 proxy, **not measured campaign profit**. Its underlying KNN scores have not been shown to be calibrated probabilities.
 
+The notebook also includes a short **KNN intuition and mathematics** interlude covering Euclidean and Manhattan distances, neighbor weighting, and the role of preprocessing. These examples explain the model choices without changing the experimental results.
+
 ## What I worked through
 
-1. **Data checks:** check for fully blank rows (none in the replacement CSV); mark 52 negative `Experience` entries as missing for training-fold imputation; retain legitimate zero `Mortgage` values; preserve `CCAvg` units.
+1. **Data checks:** verify row completeness; mark 52 negative `Experience` entries as missing for training-fold imputation; retain legitimate zero `Mortgage` values; preserve `CCAvg` units.
 2. **Meaningful distances:** exclude `ID` and `ZIP Code`, one-hot encode `Education`, and impute/scale numeric predictors within a `Pipeline` and `ColumnTransformer`.
 3. **Fair model comparison:** compare a dummy baseline, unscaled/scaled KNN and Logistic Regression on common stratified training folds; tune both KNN and Logistic Regression using average precision (AP).
 4. **Threshold analysis:** select 0.15 on training out-of-fold predictions, and then evaluate the selected KNN on the held-out test set.
@@ -58,12 +60,12 @@ For five-neighbor KNN, mean training CV AP increased from **0.4213 without numer
 
 Removing Income or Education reduced mean training CV AP by approximately **0.2234** and **0.1758**, respectively, under the fixed diagnostic. These values do **not** measure causal effects. The reported model retains its original feature set.
 
-The [images folder](images/) includes all **13 charts** extracted from the notebook’s saved figures; they were not independently regenerated during packaging.
+The [images folder](images/) contains the **13 charts** associated with the notebook’s saved results.
 
 ## Project links
 
 - [GitHub repository](https://github.com/anahitapouladi/bank-personal-loan-acceptance-prediction-knn)
-- [Kaggle profile](https://www.kaggle.com/anahitapouladi) — add the direct notebook link once the published URL has been verified.
+- [Kaggle notebook](https://www.kaggle.com/code/anahitapouladi/bank-personal-loan-acceptance-prediction-knn)
 
 ## Repository layout
 
@@ -85,7 +87,7 @@ bank-personal-loan-acceptance-prediction-knn/
 
 ## Reproduce the notebook
 
-1. Obtain `Bank_Personal_Loan_Modelling.csv` from the [Kaggle dataset linked in the notebook](https://www.kaggle.com/datasets/teertha/personal-loan-modeling). Verify that the downloaded data correspond to the described 5,000 usable records; the public repository intentionally does **not** bundle the CSV until redistribution permission is confirmed.
+1. Download `Bank_Personal_Loan_Modelling.csv` from the [Personal Loan Modeling dataset on Kaggle](https://www.kaggle.com/datasets/teertha/personal-loan-modeling). The analysis uses 5,000 customer records. The CSV is not distributed in this repository.
 2. Place the file at `data/Bank_Personal_Loan_Modelling.csv` in the repository root. The notebook also searches `../data/`, its current folder and Kaggle input directories.
 3. Use **Python 3.9 or later**, install dependencies and open the notebook:
 
@@ -96,11 +98,9 @@ bank-personal-loan-acceptance-prediction-knn/
 
 4. In Jupyter, use **Kernel → Restart & Run All** and check every cell. On Kaggle, attach the dataset via **Add Input** and use **Run All**. Library version differences may change minor decimals; `requirements.txt` is a compatibility list, **not** an exact lockfile.
 
-**Dataset reference:** [Personal Loan Modeling on Kaggle](https://www.kaggle.com/datasets/teertha/personal-loan-modeling), as cited in the notebook. Confirm that the page and license remain accessible and that its CSV matches this analysis before publishing. Do not infer redistribution permission from public availability.
-
 ## Limits and next steps
 
-- There is no campaign timestamp, later cohort or independent external evaluation. A random split cannot establish future generalization; earlier project iterations also explored this dataset.
+- The data do not include campaign timestamps or an independent later customer cohort. A random held-out split cannot establish performance on future campaigns.
 - The threshold is chosen for out-of-fold F1, not marketing value or a specified customer-contact capacity. The probability-like KNN scores are not shown to be calibrated.
 - Selected-model CV performance and training OOF threshold selection are not fully nested, and the reported test bootstrap intervals condition on the fitted model/threshold.
 - The dataset does not establish whether all features were available before outreach. Fairness, subgroup performance and customer impact require separate study, particularly for variables such as Age and Family.

@@ -6,7 +6,7 @@ These notes expand on the decisions behind my notebook and give me a reference f
 
 The target is `Personal Loan`, where `1` means a customer accepted a personal-loan offer and `0` means they did not. This is a **marketing-response classification** problem. It is not a model of repayment, creditworthiness, loan eligibility, or the causal effect of receiving an offer.
 
-The replacement Kaggle CSV has 5,000 rows and no fully blank rows. I have **5,000 customers**: 480 acceptances and 4,520 non-acceptances. The positive rate is **9.6%**. The dataset does not include campaign dates or the financial costs of outreach.
+The dataset contains **5,000 customer records** with no completely blank rows: 480 acceptances and 4,520 non-acceptances. The positive class represents **9.6%** of customers. The data do not include campaign dates or the financial costs of outreach.
 
 ## 2. Cleaning and feature representation
 
